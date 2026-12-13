@@ -32,6 +32,7 @@ import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.ValueCallback;
@@ -169,7 +170,7 @@ public class MainActivity extends Activity {
         }
         i.setContentDescription(desc);
         i.setOnClickListener(l);
-        i.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(56)));
+        i.setLayoutParams(new LinearLayout.LayoutParams(dp(48), dp(64)));
         return i;
     }
 
@@ -196,7 +197,13 @@ public class MainActivity extends Activity {
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
-        root.setFitsSystemWindows(true);
+        // fixed padding = normal status/nav bar size, so the PDF never jumps when bars hide
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
+                v.setPadding(0, in.getStableInsetTop(), 0, in.getStableInsetBottom());
+                return in;
+            }
+        });
         setContentView(root);
 
         web = new WebView(this);
@@ -205,10 +212,11 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
+        // see-through header over the PDF
         toolbar = new FrameLayout(this);
-        toolbar.setBackgroundColor(Color.BLACK);
+        toolbar.setBackgroundColor(Color.argb(215, 48, 48, 48));
         root.addView(toolbar, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(56), Gravity.TOP));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(64), Gravity.TOP));
 
         buildNormalBar();
         buildSearchBar();
@@ -264,7 +272,7 @@ public class MainActivity extends Activity {
         Icon back = icon(Icon.BACK, "Back", new View.OnClickListener() {
             @Override public void onClick(View v) { finish(); }
         });
-        back.setLayoutParams(new LinearLayout.LayoutParams(dp(56), dp(56)));
+        back.setLayoutParams(new LinearLayout.LayoutParams(dp(56), dp(64)));
         normalBar.addView(back);
 
         TextView t = new TextView(this);
@@ -309,7 +317,7 @@ public class MainActivity extends Activity {
         Icon back = icon(Icon.BACK, "Close search", new View.OnClickListener() {
             @Override public void onClick(View v) { closeSearch(); }
         });
-        back.setLayoutParams(new LinearLayout.LayoutParams(dp(56), dp(56)));
+        back.setLayoutParams(new LinearLayout.LayoutParams(dp(56), dp(64)));
         searchBar.addView(back);
 
         input = new EditText(this);
