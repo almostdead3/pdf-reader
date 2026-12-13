@@ -33,14 +33,19 @@ jobs:
           find . -name '*.map' -delete
           rm -f web/compressed.tracemonkey-pldi-09.pdf web/debugger.*
           cat >> web/viewer.css <<'CSS'
-          #openFile,#secondaryOpenFile,#downloadButton,#secondaryDownload,
-          #printButton,#secondaryPrint,#viewBookmark,#secondaryViewBookmark,
-          #editorModeButtons,#editorModeSeparator{display:none!important}
-          #sidebarToggleButton,#toolbarViewerMiddle,#secondaryToolbarToggle,
-          #toolbarSidebar,#sidebarContainer{display:none!important}
-          #toolbarContainer{box-shadow:0 1px 3px rgba(0,0,0,.25)}
-          #viewerContainer{top:32px!important}
+          .toolbar,#sidebarContainer,#secondaryToolbar{display:none!important}
+          html,body,#outerContainer,#mainContainer,#viewerContainer{background:#000!important}
+          #viewerContainer{top:0!important;inset-block-start:0!important}
+          #viewer{margin-top:56px}
+          #fsWrap{position:fixed;top:0;right:0;bottom:0;width:0;z-index:50000;pointer-events:none}
+          #fsPill,#fsHandle{position:absolute;opacity:0;transition:opacity .25s;background:#e8eaed;color:#5f6368}
+          #fsPill{right:52px;height:48px;line-height:48px;padding:0 22px;border-radius:24px;font:22px sans-serif;color:#202124}
+          #fsHandle{right:-14px;width:60px;height:60px;border-radius:30px;display:flex;align-items:center;padding-left:8px;box-sizing:border-box}
+          #fsWrap.on #fsPill,#fsWrap.on #fsHandle{opacity:1}
+          #fsWrap.on #fsHandle{pointer-events:auto;touch-action:none}
           CSS
+          sed -i 's#</head>#<script src="/extra/scroller.js" defer></script></head>#' web/viewer.html
+          grep -c "extra/scroller.js" web/viewer.html
           perl -0pi -e 's/(enableScripting:\s*\{\s*value:\s*)true/${1}false/; s/(isEvalSupported:\s*\{\s*value:\s*)true/${1}false/' web/viewer.mjs
           perl -0pi -e 's/(defaultZoomValue:\s*\{\s*value:\s*)""/${1}"page-width"/' web/viewer.mjs
           echo "--- patch check ---"
