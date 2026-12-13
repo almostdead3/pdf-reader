@@ -32,15 +32,21 @@ jobs:
           cd $D
           find . -name '*.map' -delete
           rm -f web/compressed.tracemonkey-pldi-09.pdf web/debugger.*
-          # hide buttons that can't work offline/in this app
-          cat >> web/viewer.css <<'EOF'
+          cat >> web/viewer.css <<'CSS'
           #openFile,#secondaryOpenFile,#downloadButton,#secondaryDownload,
           #printButton,#secondaryPrint,#viewBookmark,#secondaryViewBookmark,
           #editorModeButtons,#editorModeSeparator{display:none!important}
-          EOF
-          # disable PDF scripting and eval
+          #sidebarToggleButton,#toolbarViewerMiddle,#secondaryToolbarToggle,
+          #toolbarSidebar,#sidebarContainer{display:none!important}
+          #toolbarContainer{box-shadow:0 1px 3px rgba(0,0,0,.25)}
+          #viewerContainer{top:32px!important}
+          CSS
           perl -0pi -e 's/(enableScripting:\s*\{\s*value:\s*)true/${1}false/; s/(isEvalSupported:\s*\{\s*value:\s*)true/${1}false/' web/viewer.mjs
-          grep -c "enableScripting" web/viewer.mjs || true
+          perl -0pi -e 's/(defaultZoomValue:\s*\{\s*value:\s*)""/${1}"page-width"/' web/viewer.mjs
+          echo "--- patch check ---"
+          grep -A1 "enableScripting: {" web/viewer.mjs
+          grep -A1 "isEvalSupported: {" web/viewer.mjs
+          grep -A1 "defaultZoomValue: {" web/viewer.mjs
 
       - name: Build release APK
         run: gradle assembleRelease --no-daemon
