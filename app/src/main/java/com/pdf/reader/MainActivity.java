@@ -3,7 +3,11 @@ package com.pdf.reader;
 import android.app.Activity;
 import android.net.Uri;
 import android.os.Bundle;
-import android.webkit.*;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import java.io.ByteArrayInputStream;
