@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var H = 60, TOP = 68, BOTTOM = 24;
+  var H = 48, TOP = 100, BOTTOM = 24;
   var wrap = document.createElement('div');
   wrap.id = 'fsWrap';
   var pill = document.createElement('div');
@@ -8,7 +8,7 @@
   var handle = document.createElement('div');
   handle.id = 'fsHandle';
   handle.innerHTML =
-    '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M7 10l5-5 5 5z M7 14l5 5 5-5z" fill="currentColor"/></svg>';
+    '<svg viewBox="0 0 20 24" width="20" height="24"><path d="M3 10l7-6 7 6z M3 14l7 6 7-6z" fill="currentColor"/></svg>';
   wrap.appendChild(pill);
   wrap.appendChild(handle);
   document.body.appendChild(wrap);
@@ -33,7 +33,7 @@
     var r = Math.min(1, Math.max(0, cont.scrollTop / max));
     var y = TOP + r * (window.innerHeight - TOP - BOTTOM - H);
     handle.style.top = y + 'px';
-    pill.style.top = (y + (H - 48) / 2) + 'px';
+    pill.style.top = (y + (H - 32) / 2) + 'px';
     pill.textContent = app.page + '/' + app.pagesCount;
     show();
   }
